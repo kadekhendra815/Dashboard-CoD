@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOBUDAYA - Jelajahi Kebudayaan Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            background-color: rgba(139, 69, 19, 0.9);
+        }
+
+        .logo-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #FFF;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+            transform: translateY(-3px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #FFD700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Halaman 1 - Dashboard */
+        #page1 {
+            min-height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative; /* Diperlukan untuk overlay */
+            padding-top: 80px;
+        }
+
+        /* Overlay gelap untuk page1 */
+        #page1::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Overlay hitam 50% */
+            z-index: 1; /* Di bawah konten, di atas background */
+        }
+
+        .ornament {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.7;
+            animation: float 6s ease-in-out infinite;
+            z-index: 2; /* Pastikan di atas overlay */
+        }
+
+        .ornament-top-left {
+            top: 80px;
+            left: 0;
+        }
+
+        .ornament-top-right {
+            top: 80px;
+            right: 0;
+            animation-delay: -3s;
+        }
+
+        .ornament-bottom-left {
+            bottom: 0;
+            left: 0;
+            animation-delay: -1.5s;
+        }
+
+        .ornament-bottom-right {
+            bottom: 0;
+            right: 0;
+            animation-delay: -4.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10; /* Di atas overlay */
+            position: relative; /* Pastikan z-index bekerja */
+        }
+
+        .main-logo {
+            width: 400px;
+            height: 400px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 0 auto;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            
+            border-radius: 50%; /* Membuat background menjadi lingkaran */
+            /* ----- PERUBAHAN BARU: MENGHILANGKAN BORDER KUNING ----- */
+            /* border: 6px solid rgba(255, 215, 0, 0.8); */ /* Baris ini dihapus/dikomentari */
+            background-color: rgba(255, 255, 255, 0.8); /* Background putih 80% transparan */
+            /* ---------------------------------------------------- */
+        }
+
+        /* Efek hover logo (tanpa filter cahaya) */
+        .main-logo:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .cta-text {
+            margin-top: 40px;
+            font-size: 36px;
+            font-weight: bold;
+            color: #FFF;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.9),
+                         0 0 20px rgba(255, 215, 0, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 20px 40px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.8), rgba(101, 67, 33, 0.8));
+            border: 3px solid #FFD700; /* Border kuning tetap ada */
+            display: inline-block;
+        }
+
+        .cta-text:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.9), rgba(218, 165, 32, 0.9));
+            color: #654321;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(135deg, #654321, #8B4513);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .about-title {
+            font-size: 42px;
+            color: #FFD700;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 20px;
+            color: #FFF;
+            line-height: 1.8;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo-title {
+                font-size: 24px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 16px;
+            }
+
+            .main-logo {
+                width: 250px;
+                height: 250px;
+            }
+
+            .cta-text {
+                font-size: 24px;
+                padding: 15px 30px;
+            }
+
+            .ornament {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="logo-title">GOBUDAYA</div>
+        <div class="nav-links">
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Home</a>
+            <a href="#" onclick="scrollToAbout(); return false;">Tentang</a>
+        </div>
+    </nav>
+
+    <div id="page1">
+        <div class="ornament ornament-top-left" style="background-image: url('TopL.png');"></div>
+        <div class="ornament ornament-top-right" style="background-image: url('TopR.png');"></div>
+        <div class="ornament ornament-bottom-left" style="background-image: url('botL.png');"></div>
+        <div class="ornament ornament-bottom-right" style="background-image: url('botR.png');"></div>
+
+        <div class="hero-content">
+             <div class="main-logo" onclick="scrollToAbout(); return false;" style="background-image: url('kemdikbud.png');"></div>
+            <div class="cta-text" onclick="scrollToAbout(); return false;">Jelajahi Kekayaan Budaya Nusantara</div>
+        </div>
+
+    </div>
+
+    <div class="about-section" id="about-page1">
+        <h2 class="about-title">Tentang GOBUDAYA</h2>
+        <div class="about-content">
+            <p>GOBUDAYA adalah platform digital yang didedikasikan untuk melestarikan dan memperkenalkan kekayaan budaya Indonesia kepada dunia. Kami percaya bahwa setiap kebudayaan memiliki cerita unik yang layak untuk didengar dan dihargai.</p>
+            <br>
+            <p>Melalui platform ini, kami mengajak Anda untuk menjelajahi keberagaman tradisi, seni, dan warisan budaya yang telah diwariskan dari generasi ke generasi. Mari bersama-sama menjaga dan melestarikan identitas bangsa kita.</p>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk scroll ke about
+        function scrollToAbout() {
+            document.getElementById('about-page1').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Set background untuk navbar (Anda bisa ganti dengan gambar Anda)
+        document.getElementById('navbar').style.backgroundImage = "url('batikA.jpg')";
+        
+        // Set background untuk page 1 (Anda bisa ganti dengan gambar Anda)
+        document.getElementById('page1').style.backgroundImage = "url('background.jpg')";
+    </script>
+</body>
+</html>
